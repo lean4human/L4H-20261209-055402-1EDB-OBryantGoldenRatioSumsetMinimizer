@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-055402-1EDB-OBryantGoldenRatioSumsetMinimizer",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\varphi=(1+\\sqrt{5})/2$ and $G_n=\\{\\varphi^i:1\\le i\\le n\\}$. For every integer $n\\ge 3$, does $G_n$ minimize the sumset cardinality among all $n$-element sets of positive reals with product-set cardinality at most $3n-4$?\n\nThe assertion is that every such set $A$ satisfies\n$$|G_n+G_n|\\le |A+A|.$$",
+          "title": "O’Bryant’s question on golden-ratio powers as sumset minimizers (§5.7)",
+          "value": "An affirmative answer would identify a single explicit family that attains the minimum sumset size for every admissible cardinality under the product-set constraint."
+        },
+        "zh": {
+          "statement": "令 $\\varphi=(1+\\sqrt{5})/2$，$G_n=\\{\\varphi^i:1\\le i\\le n\\}$。对每个整数 $n\\ge 3$，在所有由 $n$ 个正实数组成且乘积集基数不超过 $3n-4$ 的集合中，$G_n$ 是否使和集基数达到最小？\n\n这一断言是说，每个满足条件的集合 $A$ 都有\n$$|G_n+G_n|\\le |A+A|.$$",
+          "title": "O’Bryant 的黄金比例幂集是否使和集最小的问题（§5.7）",
+          "value": "若断言成立，一族显式构造的集合就能在乘积集约束下，对每种可行的集合基数都达到最小和集基数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kevin O’Bryant"
+        ],
+        "locator": "§5.7, “Real Small Product Sets,” p. 26, second question, beginning “Is it achieved by”.",
+        "path": "README.md",
+        "prior_credit": "Kevin O’Bryant posed the question in §5.7. The TrureTuring project refutes the golden-ratio minimizer assertion with a seven-element positive-real counterexample in D5.S3.Arith.SumProductGoldenMinimizerRefutation.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "43340427dc380dd478f568ceec49f46b125c8aec",
+        "sha256": "cf1ad7c706694dc34a6709daa12a138d3e7fa2d3dc6fcee19b5e2358bc94c3aa"
+      },
+      "state": "preparing",
+      "target_digest": "a029028ffb3b78d89d7dbf914065ccead937aadd71f18cebe1730f2ef380a637"
+    }
+  }
 }
