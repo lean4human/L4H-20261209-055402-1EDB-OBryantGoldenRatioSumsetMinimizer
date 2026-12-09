@@ -24,6 +24,30 @@
           "value": "若断言成立，一族显式构造的集合就能在乘积集约束下，对每种可行的集合基数都达到最小和集基数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 the paper’s integer threshold is negative. For n=1 and n=2, the bound 2n−1 excludes feasible positive-real sets. At n=3 equality in the product bound is possible.",
+        "correspondence": {
+          "conclusion": "For each feasible n, the proposed golden set has sumset cardinality at most that of every admissible A. The golden set itself obeys the product bound, so this is equivalent to attaining the minimum.",
+          "correspondence": "The frozen Lean file uses Finset ℝ, elementwise positivity, exact cardinality, the pointwise product bound and the pointwise sumset comparison. Its golden set is the image of Finset.Icc 1 n under the powers of Real.goldenRatio.",
+          "definitions": "Section 1 defines A+A and AA using all pairs in A. Section 5.7 fixes φ=(1+√5)/2 and the image of the inclusive exponent interval from 1 to n.",
+          "hypotheses": "A is a finite set of n strictly positive real numbers with at most 3n−4 distinct products. For n ≥ 1, the lower bound 2n−1 on distinct products forces n ≥ 3.",
+          "reviewer": "site-review-8I3POEjG_vD5M1t8PEV0gWTPYG7Cky8o182uf-yIErc",
+          "scope": "The target is the second question in §5.7. The first asks for the actual minimum. The seven-point (23,13) cell in §5.2 fixes both cardinalities and is a separate problem.",
+          "source_statement": "Kevin O’Bryant, Visualizing the Sum-Product Conjecture, arXiv:2411.08139v2, 16 March 2025, §5.7 Real Small Product Sets, printed and PDF p. 26, second question beginning “Is it achieved by”."
+        },
+        "dependencies": "The source definitions are in §1 and the problem is in §5.7. The Lean statement uses the Mathlib modules for pointwise finset operations, the real golden ratio and finite natural intervals.",
+        "domains": "The size n, exponent i and all cardinalities are natural numbers. The elements of A and the golden ratio are real numbers.",
+        "evidence": {
+          "audit_sha256": "a74fe85c1b3ed07a969971d7c7dabc9cda2511d27cb3e7cee0bfefa84379e959",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4241b5d8b9d2ff0db679bc566702a0e4da86225cee4587ed3a5c60616d44cc6b"
+        },
+        "nonvacuity": "Since φ > 1, Gₙ has n positive elements and its products are the distinct powers with exponents 2 through 2n. Consequently Gₙ is admissible at every n ≥ 3.",
+        "preparer": "site-publication-43340427dc380dd478f568ceec49f46b125c8aec",
+        "reviewer": "site-review-8I3POEjG_vD5M1t8PEV0gWTPYG7Cky8o182uf-yIErc",
+        "source_sha256": "cf1ad7c706694dc34a6709daa12a138d3e7fa2d3dc6fcee19b5e2358bc94c3aa",
+        "target_digest": "a029028ffb3b78d89d7dbf914065ccead937aadd71f18cebe1730f2ef380a637"
+      },
       "source": {
         "authors": [
           "Kevin O’Bryant"
@@ -34,7 +58,7 @@
         "revision": "43340427dc380dd478f568ceec49f46b125c8aec",
         "sha256": "cf1ad7c706694dc34a6709daa12a138d3e7fa2d3dc6fcee19b5e2358bc94c3aa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a029028ffb3b78d89d7dbf914065ccead937aadd71f18cebe1730f2ef380a637"
     }
   }
