@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 3$, does $G_n$ minimize the sumset cardinality among all $n$-element sets of positive reals with product-set cardinality at most $3n-4$?",
+      "id": "cardinality-range",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n → ∀ A : Finset ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite set $A\\subset\\mathbb{R}_{>0}$ with $|A|=n\\ge 3$, require $|AA|\\le 3n-4$.",
+      "id": "positive-real-sets",
+      "lean_fragment": "(∀ a ∈ A, 0 < a) → A.card = n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "require $|AA|\\le 3n-4$. Here $A+A=\\{a+b:a,b\\in A\\}$ and $AA=\\{ab:a,b\\in A\\}$.",
+      "id": "pointwise-product-bound",
+      "lean_fragment": "(A * A).card ≤ 3 * n - 4 →\n    (obryantGoldenSet n + obryantGoldenSet n).card ≤ (A + A).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\varphi=(1+\\sqrt{5})/2$ and $G_n=\\{\\varphi^i:1\\le i\\le n\\}$.",
+      "id": "golden-powers",
+      "lean_fragment": "noncomputable def obryantGoldenSet (n : ℕ) : Finset ℝ :=\n  (Finset.Icc 1 n).image (fun i => Real.goldenRatio ^ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The assertion is that every such set $A$ satisfies\n$$|G_n+G_n|\\le |A+A|.$$",
+      "id": "sumset-minimizer",
+      "lean_fragment": "(obryantGoldenSet n + obryantGoldenSet n).card ≤ (A + A).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-43340427dc380dd478f568ceec49f46b125c8aec",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the assertion that the displayed golden powers attain the least sumset cardinality at each feasible size.",
+      "credit": "Kevin O’Bryant posed the second question of §5.7 in Visualizing the Sum-Product Conjecture, arXiv:2411.08139v2. TrureTuring gives a seven-element counterexample in D5.S3.Arith.SumProductGoldenMinimizerRefutation.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Section 5.7 asks how small the sumset of a positive-real set can be when its product set has cardinality at most 3n−4. The consecutive golden powers give a feasible candidate for each n ≥ 3.",
+      "statement": "Let $\\varphi=(1+\\sqrt{5})/2$ and $G_n=\\{\\varphi^i:1\\le i\\le n\\}$. For every integer $n\\ge 3$, does $G_n$ minimize the sumset cardinality among all $n$-element sets of positive reals with product-set cardinality at most $3n-4$?\n\nThe assertion is that every such set $A$ satisfies\n$$|G_n+G_n|\\le |A+A|.$$",
+      "title": "O’Bryant’s question on golden-ratio powers as sumset minimizers (§5.7)"
+    },
+    "zh": {
+      "contribution": "Lean 目标将第二问写成全称断言：对每个可行的 n，指定的黄金比例幂集达到和集基数的最小值。",
+      "credit": "Kevin O’Bryant 在《Visualizing the Sum-Product Conjecture》arXiv:2411.08139v2 第 5.7 节提出第二问。TrureTuring 在固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 D5.S3.Arith.SumProductGoldenMinimizerRefutation.result 给出七元素反例。",
+      "motivation": "论文第 5.7 节考察乘积集基数至多为 3n−4 时，正实数集的和集可以有多小。对每个 n ≥ 3，连续黄金比例幂都给出一个满足约束的候选集合。",
+      "statement": "令 $\\varphi=(1+\\sqrt{5})/2$，$G_n=\\{\\varphi^i:1\\le i\\le n\\}$。对每个整数 $n\\ge 3$，在所有由 $n$ 个正实数组成且乘积集基数不超过 $3n-4$ 的集合中，$G_n$ 是否使和集基数达到最小？\n\n这一断言是说，每个满足条件的集合 $A$ 都有\n$$|G_n+G_n|\\le |A+A|.$$",
+      "title": "O’Bryant 的黄金比例幂集是否使和集最小的问题（§5.7）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-055402-1EDB-OBryantGoldenRatioSumsetMinimizer",
+  "review_scope": {
+    "boundary_cases": "At n=0 the paper’s integer threshold is negative. For n=1 and n=2, the bound 2n−1 excludes feasible positive-real sets. At n=3 equality in the product bound is possible.",
+    "correspondence": {
+      "conclusion": "For each feasible n, the proposed golden set has sumset cardinality at most that of every admissible A. The golden set itself obeys the product bound, so this is equivalent to attaining the minimum.",
+      "correspondence": "The frozen Lean file uses Finset ℝ, elementwise positivity, exact cardinality, the pointwise product bound and the pointwise sumset comparison. Its golden set is the image of Finset.Icc 1 n under the powers of Real.goldenRatio.",
+      "definitions": "Section 1 defines A+A and AA using all pairs in A. Section 5.7 fixes φ=(1+√5)/2 and the image of the inclusive exponent interval from 1 to n.",
+      "hypotheses": "A is a finite set of n strictly positive real numbers with at most 3n−4 distinct products. For n ≥ 1, the lower bound 2n−1 on distinct products forces n ≥ 3.",
+      "reviewer": "site-review-8I3POEjG_vD5M1t8PEV0gWTPYG7Cky8o182uf-yIErc",
+      "scope": "The target is the second question in §5.7. The first asks for the actual minimum. The seven-point (23,13) cell in §5.2 fixes both cardinalities and is a separate problem.",
+      "source_statement": "Kevin O’Bryant, Visualizing the Sum-Product Conjecture, arXiv:2411.08139v2, 16 March 2025, §5.7 Real Small Product Sets, printed and PDF p. 26, second question beginning “Is it achieved by”."
+    },
+    "dependencies": "The source definitions are in §1 and the problem is in §5.7. The Lean statement uses the Mathlib modules for pointwise finset operations, the real golden ratio and finite natural intervals.",
+    "domains": "The size n, exponent i and all cardinalities are natural numbers. The elements of A and the golden ratio are real numbers.",
+    "nonvacuity": "Since φ > 1, Gₙ has n positive elements and its products are the distinct powers with exponents 2 through 2n. Consequently Gₙ is admissible at every n ≥ 3.",
+    "preparer": "site-publication-43340427dc380dd478f568ceec49f46b125c8aec",
+    "reviewer": "site-review-8I3POEjG_vD5M1t8PEV0gWTPYG7Cky8o182uf-yIErc",
+    "source_sha256": "cf1ad7c706694dc34a6709daa12a138d3e7fa2d3dc6fcee19b5e2358bc94c3aa",
+    "target_digest": "a029028ffb3b78d89d7dbf914065ccead937aadd71f18cebe1730f2ef380a637"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kevin O’Bryant"
+    ],
+    "locator": "§5.7, “Real Small Product Sets,” p. 26, second question, beginning “Is it achieved by”.",
+    "path": "README.md",
+    "prior_credit": "Kevin O’Bryant posed the question in §5.7. The TrureTuring project refutes the golden-ratio minimizer assertion with a seven-element positive-real counterexample in D5.S3.Arith.SumProductGoldenMinimizerRefutation.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "43340427dc380dd478f568ceec49f46b125c8aec",
+    "sha256": "cf1ad7c706694dc34a6709daa12a138d3e7fa2d3dc6fcee19b5e2358bc94c3aa"
+  },
+  "source_digest": "cf1ad7c706694dc34a6709daa12a138d3e7fa2d3dc6fcee19b5e2358bc94c3aa",
+  "sources": {
+    "README.md": {
+      "sha256": "cf1ad7c706694dc34a6709daa12a138d3e7fa2d3dc6fcee19b5e2358bc94c3aa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Finset.Basic\nimport Mathlib.NumberTheory.Real.GoldenRatio\nimport Mathlib.Order.Interval.Finset.Nat\n\nopen scoped Pointwise\n\nnoncomputable def obryantGoldenSet (n : ℕ) : Finset ℝ :=\n  (Finset.Icc 1 n).image (fun i => Real.goldenRatio ^ i)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ A : Finset ℝ,\n    (∀ a ∈ A, 0 < a) → A.card = n →\n    (A * A).card ≤ 3 * n - 4 →\n    (obryantGoldenSet n + obryantGoldenSet n).card ≤ (A + A).card\n",
+    "state": "preparing",
+    "target_digest": "a029028ffb3b78d89d7dbf914065ccead937aadd71f18cebe1730f2ef380a637"
+  },
+  "target_id": "proposition"
+}

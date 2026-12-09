@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With the integer threshold 3n−4, n = 0 has a negative threshold, and n = 1 or 2 has fewer allowed products than 2n−1. At n = 3 the two bounds coincide.",
+      "clause": "cardinality-range",
+      "conclusion": "The comparison of sumset cardinalities is required for every admissible n and every admissible set of that size.",
+      "definitions": "The parameter n counts the elements of the finite set. Lean combines the binder over natural numbers with the premise 3 ≤ n.",
+      "dependencies": "The lower bound 2n−1 follows from strict order and positivity. The paper states this elementary bound on p. 2 and uses the 3n−4 threshold in §5.7.",
+      "hypotheses": "For a nonempty positive-real set, ascending products a₁a₁ through a₁aₙ followed by a₂aₙ through aₙaₙ give 2n−1 distinct products. The paper’s upper bound entails n ≥ 3.",
+      "nonvacuity": "For every n ≥ 3 the golden powers have exactly 2n−1 products, so the range of n in Lean is precisely the range with feasible sets.",
+      "quantifiers": "Section 5.7 asks whether the displayed candidate attains the minimum for the size parameter n. The target quantifies over every feasible natural cardinality.",
+      "scope_and_credit": "Kevin O’Bryant’s second question in §5.7 of arXiv:2411.08139v2 concerns these feasible cardinalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict positivity excludes zero and negative numbers. Cardinality is exact, and n ≥ 3 excludes the empty set.",
+      "clause": "positive-real-sets",
+      "conclusion": "Every finite set satisfying the domain, size and product bound is compared with the golden set of the same size.",
+      "definitions": "Finset ℝ represents a finite set of real numbers with distinct elements. A.card is its cardinality.",
+      "dependencies": "Lean uses ordered real arithmetic, finset membership and finset cardinality. The source defines pointwise sums and products in §1.",
+      "hypotheses": "The two implications require strict positivity of all elements and cardinality exactly n, as in the first sentence of §5.7.",
+      "nonvacuity": "The admissible class includes Gₙ for every n ≥ 3 because φ > 1 gives distinct positive powers and the product exponents fill 2 through 2n.",
+      "quantifiers": "For each n ≥ 3, Lean ranges over every finite real set A and requires the positivity predicate for each member.",
+      "scope_and_credit": "The real domain comes from O’Bryant’s §5.7, while several other questions in the paper concern sets of positive integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs with a = b are included. The bound includes equality. For n ≥ 3 natural subtraction in 3*n−4 agrees with the paper’s integer expression.",
+      "clause": "pointwise-product-bound",
+      "conclusion": "After the product test, the resulting comparison uses only sumset cardinalities on both sides.",
+      "definitions": "Pointwise Finset multiplication collects ab and pointwise addition collects a+b for a,b ∈ A. Repeated outputs each contribute one element.",
+      "dependencies": "Mathlib.Algebra.Group.Pointwise.Finset.Basic supplies the pointwise operations under the Pointwise scope, matching §1 of the source.",
+      "hypotheses": "The hypothesis is the weak bound |AA| ≤ 3n−4, with the product cardinality on the left and the natural cardinality expression on the right.",
+      "nonvacuity": "The golden family gives equality at n = 3 and yields 2n−1 products at each larger n, so the product test is satisfiable throughout the range.",
+      "quantifiers": "The upper bound applies to each set A within the universal quantifiers. Its pointwise products use every pair of elements of that same set.",
+      "scope_and_credit": "The product restriction is from O’Bryant’s §5.7. The neighboring §5.8 instead discusses a boundary at 3n−3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first exponent is 1 and the last is n. At n = 3 the five product powers attain the allowed product cardinality bound.",
+      "clause": "golden-powers",
+      "conclusion": "Candidate feasibility follows because Gₙ has n elements and its products have exponents 2 through 2n, giving 2n−1 ≤ 3n−4.",
+      "definitions": "Real.goldenRatio is defined as (1+√5)/2. Finset.Icc 1 n is the inclusive natural interval, and image maps it to the set of powers.",
+      "dependencies": "Mathlib.NumberTheory.Real.GoldenRatio defines φ and proves 1 < φ. Mathlib.Order.Interval.Finset.Nat provides the finite interval.",
+      "hypotheses": "The admissible range n ≥ 3 and φ > 1 ensure that the golden powers are positive and pairwise distinct.",
+      "nonvacuity": "For any j between 2 and 2n, j = 1+(j−1) if j ≤ n+1, and j = n+(j−n) otherwise. This covers the full product exponent interval.",
+      "quantifiers": "There is one specified candidate for each n. The natural exponent i ranges over all integers from 1 through n, including each endpoint.",
+      "scope_and_credit": "The candidate, its exponent endpoints and the value of φ appear explicitly in O’Bryant’s second question in §5.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison allows ties and includes A = Gₙ. At n = 7 a strict reverse inequality from one admissible set is enough for a disproof.",
+      "clause": "sumset-minimizer",
+      "conclusion": "The inequality has the proposed minimum on the left. Together with feasibility of Gₙ, it says exactly that Gₙ attains the smallest sumset cardinality.",
+      "definitions": "The two Finset sums enumerate all pairwise real sums, and their cardinalities count the distinct values.",
+      "dependencies": "Only real finsets, pointwise addition and cardinality occur in the comparison. The later Lean proof supplies the counterexample separately.",
+      "hypotheses": "The comparison follows the premises 3 ≤ n, strict positivity, A.card = n and the weak product-size bound from §5.7.",
+      "nonvacuity": "Gₙ itself is admissible at every included n. For n = 7 the plastic-root counterexample is also admissible and has at most 22 sums against at least 24.",
+      "quantifiers": "Every positive n-element finite real set A with the specified product bound is compared to the single candidate Gₙ at the same n.",
+      "scope_and_credit": "O’Bryant posed the attainment question in §5.7. TrureTuring later refuted it. The preceding question asks for the actual minimum as a function of n.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4241b5d8b9d2ff0db679bc566702a0e4da86225cee4587ed3a5c60616d44cc6b",
+  "repository": "lean4human/L4H-20261209-055402-1EDB-OBryantGoldenRatioSumsetMinimizer",
+  "reviewer_operation": "site-review-8I3POEjG_vD5M1t8PEV0gWTPYG7Cky8o182uf-yIErc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 5.7 of O’Bryant’s arXiv:2411.08139v2, p. 26, asks first for the actual minimum under the positive-real n-element product bound |AA|≤3n−4 and then whether the displayed golden powers attain it. The second question inherits the same domain and bound. The frozen target quantifies over every feasible n and every such A, uses the full exponent interval 1 through n and compares |Gₙ+Gₙ| with |A+A| in the attainment direction. The lower bound 2n−1 on |AA| excludes n=1 and n=2, and the paper’s threshold excludes n=0. For n≥3 the strictly increasing golden powers have exactly 2n−1 distinct products, so the comparison is equivalent to attainment. The fixed publication and its Lean target cover the second question in full. The separate exact-minimum question remains a distinct entry, and the later TrureTuring refutation has its own credit.",
+  "source_digest": "cf1ad7c706694dc34a6709daa12a138d3e7fa2d3dc6fcee19b5e2358bc94c3aa",
+  "target_id": "proposition"
+}
